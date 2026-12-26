@@ -1,10 +1,25 @@
 # jobOS development plan
 
-jobOS is a private Telegram bot that helps you find jobs, decide whom to contact and prepare a resume and cover letter for each role you choose. **You decide whom to message and submit the application yourself.**
+jobOS helps you find jobs, decide whom to contact and prepare a resume and cover letter in Codex or Telegram. **You decide whom to message and submit the application yourself.**
 
 The first version is for one person. We'll use one job search service and one pair of document templates. We're at the planning stage. The commands below describe what we're going to build.
 
 Read [AGENTS.md](../AGENTS.md) before starting a change. Use the [requirements](requirements.md) to decide what should work and the [Codex Evidence Pack](evidence/README.md) to record what actually happened.
+
+## Two ways to use jobOS
+
+| | Codex in the jobOS folder | Telegram bot on Azure |
+|---|---|---|
+| How to start | Open the repository and [try the sample request](../README.md#try-jobos-in-codex). | Send a message to the private bot once deployed. |
+| Who runs each step | Codex follows the repository skills and shared prompts. | Python runs the workflow and sends individual prompts to OpenRouter. |
+| Inputs and progress | Use supplied text or files selected by the owner. Keep results in chat unless the owner asks for files. | Use the saved profile and application state in Neon. Redis queues work. |
+| What is available | Instructions for ranking supplied jobs, preparing drafts, contacts, interview practice and learning plans. Search depends on available tools. | Implementation is planned. The bot will manage retries, verified PDF delivery and application history. |
+
+Both modes use the [same prompts](../prompts/README.md) and wait for job selection after ranking. Direct drafting uses confirmed facts. Follow-up mode can ask about missing evidence. Neither mode sends outreach or submits applications. There is no automatic sync between Codex and Telegram.
+
+![How Codex and Telegram share jobOS prompts](architecture/usage-modes.png)
+
+[Editable diagram](architecture/usage-modes.drawio) · [Decision and trade-offs](decisions/006-codex-mode.md)
 
 ## What to build first
 
@@ -18,7 +33,7 @@ For example, the sample profile says you built an API with Python and FastAPI. T
 
 | Week | What to build | How to tell it's working |
 |---|---|---|
-| 1 | Generate and check the two PDFs on your computer. | A sample job produces both PDFs. The report points out the missing skill. |
+| 1 | Try the fictional case in Codex and build the offline PDF demo. | Codex flags the missing skill. The separate demo produces and checks both PDFs. |
 | 2 | Connect OpenRouter, Neon, Redis and Telegram. Add contact suggestions and deploy a private version on Azure. | Send a job link or paste the description. Get suggestions alone with `/connect`, or alongside both PDFs with `/apply`. |
 | 3 | Add job search, ranking, job selection, follow-up questions and edits. | Choose two jobs. Draft one immediately and answer questions about the other, even after a restart. |
 | 4 | Add application tracking and reset options. Check costs and prepare the release. | A new user can set up a profile, find a job, prepare documents and record the outcome. |
@@ -124,6 +139,8 @@ Before a reset, show exactly what will be removed and ask for confirmation. Stop
 | `/reset all` | Both groups above, plus application history, pending updates and connected account credentials |
 
 ## How the app works
+
+The diagram below covers the hosted Telegram mode. The [Codex workflow](#two-ways-to-use-jobos) can run on supplied text without these services.
 
 Open the [editable source](architecture/system-architecture.drawio) in [draw.io](https://app.diagrams.net/) or view the [full-size preview](architecture/system-architecture.png).
 
@@ -286,7 +303,8 @@ jobOS/
 │   ├── integrations/              OpenRouter, search, ATS, Gmail and Redis
 │   └── persistence/               Save data and pending work
 ├── renderer/                      Worker Dockerfile, TeX entry point and packages
-├── prompts/                       Shared connect.md and future drafting and review prompts
+├── .agents/skills/                Job search, application and upskill workflows for coding agents
+├── prompts/                       Reusable instructions for individual steps and their source map
 ├── templates/{resume,letter}/     Stock templates and asset manifests
 ├── examples/                      Synthetic profile, job.txt and fixture responses
 ├── migrations/                    Alembic revisions
@@ -312,6 +330,8 @@ Start with the [sample evaluation case](../evaluations/README.md). The [workflow
 
 ### What to reuse from ai-job-search
 
+The [prompt and skill guide](../prompts/README.md) lists the instructions already copied and adapted. The backend integrations, Python helpers and LaTeX templates below still need implementation or review.
+
 The paths below start in `ai-job-search/`. Keep the MIT notice with copied code. Check the licenses for fonts and templates before publishing.
 
 | Starting point | Proposed use |
@@ -327,6 +347,7 @@ The paths below start in `ai-job-search/`. Keep the MIT notice with copied code.
 
 ## Before release
 
+- [ ] Run the [Codex example](../README.md#try-jobos-in-codex) in a fresh checkout without bot credentials. Compare both application modes with the [expected results](../evaluations/expected-results/README.md). Confirm chat-only use leaves tracked files unchanged.
 - [ ] Run the demo on a fresh checkout. Confirm only the configured Telegram user can access the live bot.
 - [ ] Try a link and a pasted description. Check both PDFs and the report. Block release if the bot invents experience.
 - [ ] Compare `/connect`, `/apply` and `/apply --followup` for the same job. Confirm the contact suggestions agree, only the apply commands produce PDFs, and an unlisted email is never guessed.

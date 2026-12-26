@@ -1,6 +1,6 @@
 # What the first release needs to do
 
-All items are planned. Record actual results in the [evidence pack](evidence/README.md). See the [development plan](development-plan.md) for commands and examples.
+These are first-release acceptance criteria for [both modes](development-plan.md#two-ways-to-use-jobos). Codex has repository instructions. Telegram and the PDF tools are planned. Record actual results in the [evidence pack](evidence/README.md).
 
 | ID | Feature | How we know it works |
 |---|---|---|
@@ -12,5 +12,6 @@ All items are planned. Record actual results in the [evidence pack](evidence/REA
 | R6 | Track outcomes | Download earlier files, record submissions manually and preserve the submitted version after edits. |
 | R7 | Protect private data | Only the owner can use the bot. Reset shows what will be removed and waits for confirmation. |
 | R8 | Suggest whom to contact | `/connect` accepts a job URL or pasted description without a profile or draft. Both apply modes include the same suggestions. Cite direct recruiter profiles and work emails, label general inboxes and provide recruiter and team LinkedIn searches. Never guess contacts or send messages. |
+| R9 | Use jobOS directly in Codex | With the fictional profile and postings, rank jobs, wait for selection, draft in both modes and suggest contacts without Telegram, OpenRouter or cloud storage. A skipped gap stays open. Report missing verification steps. Keep personal inputs and results out of tracked files. |
 
-Later work includes custom templates, interview practice, recurring skill gaps, Gmail suggestions, scheduled searches and supported portal updates. The first release uses one private Telegram account.
+R1, R5, R6 and R7 describe the hosted bot's state and account management. Codex uses the inputs the owner provides. R4 applies before labeling any PDF ready in either mode. Later Telegram work includes custom templates, interview practice, recurring skill gaps, Gmail suggestions, scheduled searches and supported portal updates. The first hosted release uses one private Telegram account.

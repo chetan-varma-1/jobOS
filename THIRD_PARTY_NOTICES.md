@@ -1,6 +1,6 @@
 # Third-party notices
 
-The [contact prompt](prompts/connect.md) adapts the LinkedIn search approach in step 4.5 of `.claude/skills/job-scraper/SKILL.md` from ai-job-search. The original project includes this notice.
+The files in `prompts/` and `.agents/skills/` include excerpts and adaptations of ai-job-search commands, agent instructions and skills. The [source map](prompts/README.md#source-map) identifies the upstream files and version. The original project includes this notice.
 
 MIT License
 

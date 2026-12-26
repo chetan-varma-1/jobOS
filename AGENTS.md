@@ -1,8 +1,16 @@
 # Working on jobOS
 
-jobOS helps one person find roles and prepare an honest resume and cover letter in Telegram. The user chooses the jobs and submits each application.
+jobOS helps one person find roles and prepare an honest resume and cover letter in Codex or Telegram. The user chooses the jobs and submits each application.
 
-## Before starting
+## When someone uses jobOS in Codex
+
+For a job search or application request, follow the [skill and prompt guide](prompts/README.md). Read the matching `SKILL.md` and only the shared prompts needed for the request. Recognize plain language and jobOS command names in chat. Keep the application workflow separate from repository development.
+
+- Use the profile, postings and history the user supplies or designates. Return results in chat by default. Save private files only on request under an agreed private location such as `private/` or `out/`. Do not add personal sessions to Git, the changelog or challenge evidence.
+- Use Codex for the requested task without requiring the hosted bot or OpenRouter. Do not assume access to Telegram state. If a tool or a required check is unavailable, state the limitation and return any useful partial results.
+- For a request to change jobOS itself, follow the development instructions below. The product rules apply in both modes.
+
+## Before starting development
 
 1. Read [the challenge brief](docs/reason-1.md) and the relevant part of [the development plan](docs/development-plan.md). The brief defines the submission and judging criteria. Keep it unchanged unless the owner asks to update it.
 2. Check the actual files and Git history if available. The plan describes future work too. Pick the smallest change that demonstrates the requested behavior.
@@ -32,13 +40,23 @@ Update the relevant files alongside the change. A single task can cover several 
 - Mark work as planned, in progress or verified based on evidence. A checklist, workflow definition or proposed command alone does not prove anything ran.
 - Keep the eight stage names as our working labels. The brief names only the first and last. Follow any official naming the owner supplies later.
 
+## Backend development standards
+
+Apply these rules to every backend change and check them during code review.
+
+- **Object-oriented programming (OOP).** Keep related state and behavior together. Encapsulate business rules in focused classes and prefer composition over inheritance.
+- **SOLID principles.** Give each class one responsibility. Design services so new implementations can extend behavior and safely replace existing ones. Keep interfaces small and inject dependencies so business logic depends on abstractions. For example, a resume drafter should accept a model client that can use OpenRouter in production or saved replies in tests.
+- **Pydantic for validation.** Use Pydantic to validate configuration, YAML profiles, API payloads, Telegram updates and structured model responses before the application uses them. Report invalid fields clearly.
+- **Dataclasses for value objects.** Use Python's `@dataclass` for internal objects that group already validated values, such as a match score and its supporting facts. Use `frozen=True` when the values should stay fixed. A standard dataclass does not validate types at runtime.
+
 ## Product rules
 
+- For job search, application preparation, interview practice and skill gaps, use the matching [local skill and prompts](prompts/README.md). Use only available tools and report missing checks. Never load a personal profile or application history from a neighboring project.
 - When a user sends `/connect` with a posting URL or pasted job description, follow [the contact prompt](prompts/connect.md) and return the suggestions directly. For `/apply` and `/apply --followup`, use that same prompt to add a separate “Who to contact” section to each job's report. Never invent a recruiter, guess an address or send outreach.
 
 - Use plain English and the word **resume**. Preserve upstream filenames when pointing to existing examples.
 - Draft only from confirmed facts. Missing experience stays in the gap report. Ask questions only in follow-up mode. Never treat a generated resume as a submitted application.
-- Keep Redis and PDFs temporary. Save progress in Neon before acknowledging work. Preserve the ability to continue after a restart. Revisit the [monthly budget](docs/development-plan.md#monthly-budget) when changing resources.
+- In the Telegram backend, keep Redis and PDFs temporary. Save progress in Neon before acknowledging work. Preserve the ability to continue after a restart. Revisit the [monthly budget](docs/development-plan.md#monthly-budget) when changing resources.
 - Use fictional examples in public files. Keep real resumes, emails, tokens, credentials and private transcripts out of Git and the evidence pack. Retain attribution for reused code and templates.
 
 ## Before handing off

@@ -18,6 +18,10 @@ The owner requested recruiter suggestions in both apply modes and a separate com
 
 The prompt and workflow design are available. The Telegram handler, source checks and live delivery remain to be built. No commit reference is available yet.
 
+## 2026-12-26 · JF-007 · Direct Codex use
+
+The owner wants to use jobOS inside Codex as well as Telegram. Codex added [requirement R9](../requirements.md) and documented [two ways to use jobOS](../development-plan.md#two-ways-to-use-jobos). The repository skills coordinate Codex requests. The planned Python backend will call OpenRouter using the same prompts. Separate session histories avoid an implicit dependency on hosted storage.
+
 ## Copy this for the next entry
 
 - Date and task ID

@@ -12,6 +12,14 @@ Codex checked the staged file list with `git ls-files` and ran `git diff --cache
 
 `git check-ignore .env profile.yaml resume.pdf credentials.json` matched all four private paths. The example configuration `.env.example` remained eligible for Git. The bot and deployment workflows have yet to run.
 
+## 2026-12-26 · JF-006 · Prompt and skill checks
+
+`git diff --cached --check` passed. A local Python check verified the three skill headers and folder names, all twelve entries in the [prompt guide](../../prompts/README.md), relative links and the upstream license text. A scan of the instructions found no private email addresses or dependencies on the original project's local tracker and CLI paths. Live search, model calls and PDF generation remain untested.
+
+## 2026-12-26 · JF-007 · Codex scope checks
+
+Codex rendered and inspected the [usage diagram](../architecture/usage-modes.png) and checked that the sample job, profile and expected results reference JF-CASE-01. A fresh-session walkthrough and a comparison with the hosted bot are pending.
+
 ## Copy this for the next entry
 
 - Date and task ID

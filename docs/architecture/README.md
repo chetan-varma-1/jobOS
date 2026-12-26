@@ -4,6 +4,7 @@ These show the planned system. Open the editable files with draw.io. When a desi
 
 | View | Editable diagram | Preview |
 |---|---|---|
+| How Codex and Telegram share prompts | [Usage modes](usage-modes.drawio) | [PNG](usage-modes.png) |
 | How Telegram, Azure and external providers connect | [System](system-architecture.drawio) | [PNG](system-architecture.png) |
 | How Neon stores profiles, jobs and application history | [Database](database-schema.drawio) | [PNG](database-schema.png) |
 | How a job becomes a verified resume, letter and contact suggestions | [Apply](apply-workflow.drawio) | [PNG](apply-workflow.png) |
@@ -17,3 +18,4 @@ These show the planned system. Open the editable files with draw.io. When a desi
 - [Redis queue](../decisions/003-redis-queue.md)
 - [OpenRouter](../decisions/004-openrouter.md)
 - [Contact suggestions](../decisions/005-contact-suggestions.md)
+- [Using jobOS in Codex](../decisions/006-codex-mode.md)
