@@ -1,6 +1,6 @@
-# Job Finder development plan
+# jobOS development plan
 
-Job Finder is a private Telegram bot that helps you find jobs, decide whom to contact and prepare a resume and cover letter for each role you choose. **You decide whom to message and submit the application yourself.**
+jobOS is a private Telegram bot that helps you find jobs, decide whom to contact and prepare a resume and cover letter for each role you choose. **You decide whom to message and submit the application yourself.**
 
 The first version is for one person. We'll use one job search service and one pair of document templates. We're at the planning stage. The commands below describe what we're going to build.
 
@@ -25,12 +25,12 @@ For example, the sample profile says you built an API with Python and FastAPI. T
 
 ## Week 1. Build the local demo
 
-Work in `job-finder/`. The nearby `ai-job-search/` folder has templates and helpful code. The finished app should work without that folder.
+Work in `jobOS/`. The nearby `ai-job-search/` folder has templates and helpful code. The finished app should work without that folder.
 
-1. **Set up the project.** Create a Git repository with Python 3.12, Docker Compose and the [files listed below](#where-the-code-goes). Keep passwords, personal documents, private profiles and the output folder out of Git.
+1. **Set up the project.** Use Python 3.12 and Docker Compose in the existing repository. Add the [files listed below](#where-the-code-goes). Keep passwords, personal documents, private profiles and the output folder out of Git.
 2. **Create sample data.** Write a fictional profile in `examples/profile.example.yaml` and a job description in `examples/job.txt`. Include enough real-looking detail for two pages. Put sample AI replies in `examples/responses/`.
 3. **Check the inputs.** Use Pydantic to check the profile, job, matching skills, draft and final report. For each job requirement, record the wording in the listing and the profile fact that supports it. A skill you want to learn belongs in your goals.
-4. **Build the documents.** In `src/job_finder/applications/demo.py`, read the sample replies, check the claims and fill in `templates/resume/default.tex` and `templates/letter/default.tex`. Handle special characters like `&` and `%` so they print correctly.
+4. **Build the documents.** In `src/jobos/applications/demo.py`, read the sample replies, check the claims and fill in `templates/resume/default.tex` and `templates/letter/default.tex`. Handle special characters like `&` and `%` so they print correctly.
 5. **Package the PDF tools.** In `renderer/Dockerfile`, install TinyTeX, moderncv, the letter class, fonts, LuaLaTeX, XeLaTeX, pypdf and Poppler. Build one PDF at a time to keep memory use low.
 
 By the end of week 1, this command should run the demo from the project folder.
@@ -262,7 +262,7 @@ For Gmail later, request [read-only access](https://developers.google.com/worksp
 The guides, diagrams, evidence forms, example case and manual workflow definitions exist. The application folders, Docker setup, tests and Azure deployment files below are planned.
 
 ```text
-job-finder/
+jobOS/
 ├── AGENTS.md                      Project rules, local commands and data boundaries
 ├── README.md                      Quick start and demo
 ├── CHANGELOG.md                   Changes by release
@@ -271,7 +271,7 @@ job-finder/
 ├── uv.lock
 ├── .env.example                   Variable names only
 ├── compose.yaml                   Offline demo, API, worker, Postgres, Redis and tests
-├── src/job_finder/
+├── src/jobos/
 │   ├── api/                       FastAPI webhook, OAuth callback and health
 │   ├── telegram/                  Commands, aliases, buttons and delivery
 │   ├── worker/                    Pick up work and restart interrupted jobs

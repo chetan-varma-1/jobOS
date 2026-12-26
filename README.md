@@ -1,4 +1,4 @@
-# Job Finder
+# jobOS
 
 A planned Telegram bot that finds jobs, suggests whom to contact, explains gaps and prepares a two-page resume and a one-page cover letter for selected roles.
 

@@ -18,4 +18,4 @@ jobs:
             echo "::error::Create infra/azure/main.bicep before preparing a deployment."
             exit 1
           fi
-          az bicep build --file infra/azure/main.bicep --outfile "$RUNNER_TEMP/job-finder.json"
+          az bicep build --file infra/azure/main.bicep --outfile "$RUNNER_TEMP/jobOS.json"

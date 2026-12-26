@@ -1,6 +1,6 @@
-# Working on Job Finder
+# Working on jobOS
 
-Job Finder helps one person find roles and prepare an honest resume and cover letter in Telegram. The user chooses the jobs and submits each application.
+jobOS helps one person find roles and prepare an honest resume and cover letter in Telegram. The user chooses the jobs and submits each application.
 
 ## Before starting
 
@@ -28,7 +28,7 @@ Update the relevant files alongside the change. A single task can cover several 
 
 - For each meaningful Codex task, add a dated entry to the appropriate [stage](docs/evidence/README.md) and [model log](docs/evidence/model-usage.md). Use one task ID in both places. Update the index when a stage's status changes.
 - State the goal, what Codex did, what you checked or changed yourself and the observed result. Link a file, diff, commit, run or sanitized screenshot. Include failures and important changes of direction.
-- Keep Codex development choices separate from OpenRouter calls inside Job Finder. If the model, effort or commit is unavailable, say so. Never invent settings, timings, results or links. Add commit references once they exist.
+- Keep Codex development choices separate from OpenRouter calls inside jobOS. If the model, effort or commit is unavailable, say so. Never invent settings, timings, results or links. Add commit references once they exist.
 - Mark work as planned, in progress or verified based on evidence. A checklist, workflow definition or proposed command alone does not prove anything ran.
 - Keep the eight stage names as our working labels. The brief names only the first and last. Follow any official naming the owner supplies later.
 

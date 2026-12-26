@@ -1,4 +1,4 @@
-# Why build Job Finder?
+# Why build jobOS?
 
 Every job application starts with the same questions. Is this role a fit? Which parts of my experience matter? What should I leave out because I cannot support it?
 

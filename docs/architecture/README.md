@@ -1,4 +1,4 @@
-# Job Finder diagrams
+# jobOS diagrams
 
 These show the planned system. Open the editable files with draw.io. When a design changes, update the drawing, the preview and the [development plan](../development-plan.md) together.
 
