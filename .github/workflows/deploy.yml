@@ -1,0 +1,21 @@
+name: Prepare Azure deployment (compile only)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile the infrastructure template without changing Azure
+        run: |
+          if [ ! -f infra/azure/main.bicep ]; then
+            echo "::error::Create infra/azure/main.bicep before preparing a deployment."
+            exit 1
+          fi
+          az bicep build --file infra/azure/main.bicep --outfile "$RUNNER_TEMP/job-finder.json"

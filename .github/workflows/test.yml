@@ -1,0 +1,21 @@
+name: Project checks
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the project's offline checks
+        run: |
+          if [ ! -f compose.yaml ] || ! docker compose config --services | grep -qx tests; then
+            echo "::error::Add the tests service to compose.yaml before running this workflow."
+            exit 1
+          fi
+          docker compose run --build --rm tests

@@ -1,0 +1,28 @@
+# Local secrets and candidate data
+.env
+.env.*
+!.env.example
+/private/
+/out/
+profile.yaml
+profile.yml
+*.pdf
+credentials.json
+token.json
+*.pem
+*.key
+
+# Local editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.drawio.bkp
+*.drawio.dtmp
+
+# Local Python files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/

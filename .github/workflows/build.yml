@@ -1,0 +1,21 @@
+name: Build local demo
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build the demo image without publishing it
+        run: |
+          if [ ! -f compose.yaml ]; then
+            echo "::error::The local demo needs compose.yaml and a demo service."
+            exit 1
+          fi
+          docker compose build demo
